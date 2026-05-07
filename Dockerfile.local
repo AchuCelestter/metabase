@@ -1,0 +1,15 @@
+FROM eclipse-temurin:21-jre-alpine
+
+ENV FC_LANG=en-US LC_CTYPE=en_US.UTF-8
+
+RUN apk add -U bash fontconfig curl font-noto && \
+    rm -rf /var/cache/apk/*
+
+COPY target/uberjar/metabase.jar /app/metabase.jar
+COPY bin/docker/run_metabase.sh /app/run_metabase.sh
+
+RUN chmod +x /app/run_metabase.sh
+
+EXPOSE 3000
+
+ENTRYPOINT ["/app/run_metabase.sh"]
